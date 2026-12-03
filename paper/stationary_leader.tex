@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal!55!black,citecolor=teal!55!black,
+            urlcolor=teal!55!black]{hyperref}
+\hypersetup{pdftitle={The rightmost particle in a first-passage resetting telegraph gas},
+            pdfauthor={}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\TV}{d_{\rm TV}}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.1em}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\begin{center}
+{\LARGE\bfseries The rightmost particle in a\\[2pt]
+first-passage resetting telegraph gas\par}
+\vspace{7pt}
+{\small Working manuscript \enspace$\cdot$\enspace 3 December 2026}
+\end{center}
+
+\begin{abstract}
+When the first of \(N\) run-and-tumble particles reaches a wall, the
+whole gas returns to the origin and its directions are redrawn. For
+\(N>2\) we give an exact stationary cumulative distribution for the
+rightmost particle, including positions to the left of the origin.
+At fixed wall distance the leader becomes uniform between reset point
+and wall, with exponentially small total variation error. The Brownian
+limit taken first instead gives a linearly increasing density at large
+\(N\). We resolve the two limits by varying the wall distance on the
+scale of a persistence length times \(\log(N/2)\). The stationary density
+then interpolates explicitly between the two laws. At this scale the
+first-hit time also exhibits a Bessel limit with an atom at the minimum
+flight time.
+\end{abstract}
+
+\section{A snapshot of a gas that resets at its first wall hit}
+Each particle on the line moves with velocity \(+v\) or \(-v\) and
+reverses at rate \(\gamma>0\), independently of its neighbours. There
+is a single wall at \(b>0\) and the negative half-line is unbounded.
+At the first wall hit all positions reset instantly to zero and the
+velocities are redrawn independently with equal sign probabilities.
+There is no waiting time at the wall. The observable is the rightmost
+position at a stationary random time. At the instant of triggering the
+rightmost position is always the wall, which is a different sampling rule.
+
+Measure lengths in \(\ell=v/\gamma\) and times in \(1/\gamma\). Write
+\(a=b/\ell\), let \(Y_i(t)\) be the dimensionless free trajectories in a
+fresh cycle, and set
+\[
+ H_i=\inf\{t:Y_i(t)=a\},\qquad T_N=\min_i H_i,\qquad
+ \mu_N(a)=\EE T_N .
+\]
+Write \(M\) for the dimensionless stationary maximum and \(m=M/a\) for
+its position as a fraction of the wall distance. The distribution of
+\(m\) depends on just two parameters, \(N\) and \(a\).
+
+Biroli, Majumdar and Schehr obtained the stationary extremes of the
+corresponding Brownian gas and raised the active-particle extension
+\cite{gas}. Other work on collective threshold resetting addresses
+search times \cite{search}. Uniform stationary positions have also been
+found for a single particle moving toward a threshold at a freshly drawn
+constant speed in each cycle \cite{ballistic}. Our particles can reverse
+repeatedly and reach either side of the origin. We use the classical
+one-particle telegraph first-passage law \cite{leydolt}, and distinguish
+its fastest arrival statistics \cite{lawley} from the stationary
+occupation of a regenerating gas.
+
+For a simple prediction, consider the probability that the leader lies
+in the half of the interval closest to the wall. Increasing \(N\) at
+fixed \(a\) gives \(1/2\). Taking the diffusive wall-distance limit
+first and then increasing \(N\) gives \(3/4\). The crossover is
+controlled by \(a/\log(N/2)\), since the expected number of particles
+that can reach the wall on an uninterrupted rightward run is
+\((N/2)e^{-a}\).
+
+\newpage
+\section{The finite-population distribution}
+Let \(F_\pm(d,t)\) be the probability of having hit a point at distance
+\(d>0\) to the right by time \(t\), starting in the indicated direction.
+Both vanish at \(t<d\). The positive start has a mass \(e^{-d}\) at
+\(t=d\). The negative start has no such mass. For \(t>d\), put
+\(w=\sqrt{t^2-d^2}\). The respective continuous densities are
+\begin{equation}
+ f_+(d,t)=e^{-t}d\,\frac{I_1(w)}w,\qquad
+ f_-(d,t)=e^{-t}\!\left[\frac{I_1(w)}w+\frac{d}{t+d}I_2(w)\right].
+                                                        \label{eq:hit}
+\end{equation}
+Use \(F_+(0,t)=1\) for \(t>0\). Let \(S_a(t)=1-[F_+(a,t)+F_-(a,t)]/2\).
+
+\begin{theorem}\label{th:exact}
+A normalizable stationary gas exists exactly for \(N>2\).
+For \(x<a\) its maximum has CDF
+\begin{equation}
+ P_{N,a}(x)=\frac{\displaystyle\int_0^\infty K_a(x,t)^N\dd t}
+                  {\displaystyle\int_0^\infty S_a(t)^N\dd t},
+\qquad P_{N,a}(x)=1\ \ (x\ge a),                         \label{eq:station}
+\end{equation}
+with kernel given, for almost every \(t\) at each \(x\), by
+\begin{equation}
+ K_a(x,t)=
+ \begin{cases}
+  1-\tfrac12[F_+(x,t)+F_-(2a-x,t)],&0\le x<a,\\
+  \tfrac12[F_+(-x,t)-F_-(2a-x,t)],&x<0 .
+ \end{cases}                                             \label{eq:image}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+In a fresh cycle \(K_a(x,t)=\PP(Y(t)\le x,H_a>t)\) for a single symmetric
+start. Independence within a cycle gives the \(N\)th powers in
+\eqref{eq:station}. The renewal reward formula divides the expected time
+with maximum at most \(x\) by the mean cycle length. This retains both
+the wall-survival condition and the extra time contributed by long cycles.
+
+For the single walker write \(k=\sqrt{s(s+2)}\), \(R=1+s-k=(1+s+k)^{-1}\).
+The backward equations of the two velocities, with unit boundary value for
+the incoming hit from the left and decay as the distance grows, give
+\begin{equation}
+ \phi_+(d,s)=\EE_+e^{-sH_d}=e^{-dk},\qquad
+ \phi_-(d,s)=R e^{-dk}.                                  \label{eq:phi}
+\end{equation}
+Inverting yields \eqref{eq:hit} \cite{leydolt}. The free spatial density
+in Laplace time is \(k e^{-k|y|}/(2s)\) for a symmetric start and
+\([k/(2s)+\operatorname{sgn}(y)/2]e^{-k|y|}\) for a positive start,
+as follows from the two transport equations. Subtract from the free CDF
+the paths that hit \(a\) and end at most at \(x\). By the strong Markov
+property the velocity at the first hit is positive. For \(x<a\) the
+subtracted Laplace transform is
+\[
+ \frac{1+R}{2}e^{-ak}\,\frac{1-s/k}{2s}e^{k(x-a)}
+       =\frac{R}{2s}e^{-k(2a-x)}.
+\]
+Inverting gives \eqref{eq:image}. Values at an isolated ballistic
+arrival time do not enter the occupation integral.
+
+At small \(s\), \(1-(\phi_++\phi_-)/2\sim(a+\tfrac12)\sqrt{2s}\)
+at \(d=a\). The monotone Laplace Tauberian theorem gives
+\(S_a(t)\sim\sqrt{2/\pi}(a+\tfrac12)t^{-1/2}\).
+Thus \(\mu_N(a)=\int S_a^N\) is finite precisely for \(N>2\).
+For infinite mean a stationary renewal process would have zero reset
+intensity, incompatible with an almost surely finite next hit from any
+finite state. For finite mean the nonlattice regenerative process has
+the stated stationary occupation law.
+\end{proof}
+
+For \(0<x<a\), the numerator has a first-passage interpretation of its
+own. Give each independent auxiliary walker a fair choice between a
+positive start toward a wall at \(x\) and a negative start with a wall
+at \(2a-x\). Its survival is precisely \(K_a(x,t)\). The stationary
+CDF is therefore a ratio of two mean fastest-arrival times, even though
+the measured position is an instantaneous observable.
+
+\newpage
+\section{A fixed wall gives a uniform leader}
+At age \(t<a\) no particle could yet have reached the wall. A particle
+started to the right and still unflipped, of probability \(e^{-t}/2\),
+sits exactly at \(+t\). Thus during most of a large gas's cycle the
+leader traces out the straight segment from zero to \(a\).
+The error comes from a missing ballistic leader before time \(a\) and
+from additional occupation when the cycle outlasts \(a\).
+
+\begin{theorem}\label{th:fixed}
+Fix \(a>0\). Put \(q=e^{-a}/2\), \(s_a=1-q\), and \(f=q(a+1)/2\).
+As \(N\to\infty\),
+\begin{align}
+ \mu_N(a)-a&\sim s_a^{N+1}/(Nf),                          \label{eq:delay}\\
+ \TV\big(\mathcal L(M),\operatorname{Unif}[0,a]\big)
+      &=\Theta_a(s_a^N/N).                                \label{eq:tv}
+\end{align}
+The stationary probability that all particles lie on the nonpositive
+half-line is asymptotic to \(2^{1-N}\).
+\end{theorem}
+
+\begin{proof}
+The first-hit time has a mass \(1-s_a^N\) at its lower endpoint \(a\).
+By \eqref{eq:hit} the density of a single hit immediately past \(a\)
+is \(f\). Hence \(S_a(a+h)=s_a-fh+O_a(h^2)\).
+Integrating \(S_a(a+h)^N\) on \(h\geq0\) gives \eqref{eq:delay} by
+endpoint Laplace asymptotics (rescale \(h\) by \(s_a/(Nf)\)).
+For \(h\geq\epsilon>0\) the integral is bounded by
+\(S_a(a+\epsilon)^{N-3}\int_a^\infty S_a(t)^3\dd t\), which is
+exponentially smaller than the leading term.
+
+For \(t<a\) the stationary gas and a uniform ballistic leader
+share occupation mass at least
+\(\mu_N^{-1}[1-(1-e^{-t}/2)^N]\dd t\) on \(x=t\).
+The uniform law has density \(1/a\geq1/\mu_N\). Subtracting the total
+common mass from one gives the upper bound
+\begin{equation}
+ \TV\leq\frac{\mu_N-a+\int_0^a(1-e^{-t}/2)^N\dd t}{\mu_N}.
+                                                            \label{eq:bound}
+\end{equation}
+The last integral is asymptotic to \(s_a^{N+1}/(Nq)\) by the same
+endpoint argument. For the lower bound fix \(0<x<a\).
+In \eqref{eq:image}, \(K_a=1\) at \(t<x\) and
+\(K_a\leq 1-e^{-x}/2<s_a\) at \(t>x\). Since \(K_a\leq S_a\), the
+tail integral past \(x\) is \(O_a((1-e^{-x}/2)^{N-3})\).
+Thus \(x/a-P_{N,a}(x)\sim x(\mu_N-a)/a^2\). A single such CDF
+difference bounds total variation from below.
+
+At the origin \eqref{eq:image} gives \(K_a(0,t)=[1-F_-(2a,t)]/2\).
+This yields the exact identity
+\begin{equation}
+ P_{N,a}(0)=2^{-N}\frac{\EE\min_{i\leq N}H^{(i)}_{2a,-}}{\mu_N(a)} .
+                                                        \label{eq:origin}
+\end{equation}
+Here the independent copies start away from a wall at distance \(2a\).
+Their minimum tends almost surely to \(2a\), the left endpoint of a
+distribution with positive density just past it. The minimum of three
+copies has finite mean by \eqref{eq:phi}. Dominated convergence now
+gives the factor two.
+\end{proof}
+
+\newpage
+\section{A wall at a logarithmic distance}
+Write \(L=\log(N/2)\) and define a dimensionless travel time
+\begin{equation}
+ h(z)=\begin{cases}
+ z,&0\leq z\leq1,\\
+ (1+z^2)/2,&z>1 .
+ \end{cases}                                               \label{eq:map}
+\end{equation}
+The first branch is the minimum kinematically possible time. The second
+comes from the displacement rate function of a walker that has reversed.
+
+\begin{theorem}\label{th:cross}
+Suppose \(a=a_N\) and \(a/L\to c\in(0,\infty)\). Then
+\(\mu_N(a)/L\to h(c)\) and \(T_N/L\to h(c)\) in probability. The
+stationary wall fraction \(m=M/a\) has limiting CDF
+\begin{equation}
+ G_c(y)=
+ \begin{cases}
+ 0,&y\leq0,\\
+ h(cy)/h(c),&0<y<1,\\
+ 1,&y\geq1.
+ \end{cases}                                              \label{eq:cross}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For \(d/L\to z>0\) and \(t/L\to u>z\), the two one-particle hitting
+probabilities obey
+\begin{equation}
+ L^{-1}\log F_\pm(d,t)\longrightarrow -J(z,u),\qquad
+ J(z,u)=u-\sqrt{u^2-z^2}.                                 \label{eq:rate}
+\end{equation}
+Indeed, in \eqref{eq:hit} the exponential rate of the continuous density
+at time \(vL\) is \(-v+\sqrt{v^2-z^2}\), increasing up to \(v=u\).
+The large-argument law \(\log I_\nu(w)\sim w\) gives the lower bound
+by integration on any short interior interval ending at \(u\). For the
+upper bound the Bessel factors, including \(I_1(w)/w\) at \(w=0\), are
+bounded by a constant times \(e^w\), leaving only polynomial prefactors.
+The positive-start atom has rate \(-z\). For \(u<z\) both hitting
+probabilities are identically zero for large \(N\).
+
+Since \(N=2e^L\), a positive hitting probability switches an \(N\)-fold
+void from one to zero once its rate falls below one. For \(z\leq1\)
+this occurs at the ballistic endpoint \(u=z\). For \(z>1\) the equation
+\(J(z,u)=1\) gives \eqref{eq:map}. Thus \(S_a(uL)^N\) tends to the
+indicator of \(u<h(c)\), away from equality. At \(x=ya\), \(0<y<1\),
+the two distances in \eqref{eq:image} are \(x\) and \(2a-x>x\).
+The shorter distance reaches the switch first, giving
+\(K_a(ya,uL)^N\to{\bf1}_{u<h(cy)}\). At the single speed boundaries
+this pointwise argument is unnecessary for integration.
+
+To control long cycles, \eqref{eq:phi} and
+\(S_a(t)(1-e^{-1})\leq1-\EE e^{-H_a/t}\) imply
+\(S_a(t)\leq C(a+1)/\sqrt t\) for \(t\geq1\), with an absolute \(C\).
+For \(t_0=4C^2(a+1)^2\) this bounds the tail integral from \(t_0\) by
+\(t_0\,2^{-N}/(N/2-1)\). Fix \(u_1>h(c)\). Between \(u_1L\) and
+\(t_0\), monotonicity and \eqref{eq:rate} give an integral at most
+\(t_0\exp[-\exp(\eta L)]\) for some \(\eta>0\) and all large \(N\).
+The numerator obeys the same bounds. We can therefore integrate the
+limiting indicators and take their ratio. The CDF for \(y\leq0\)
+follows by monotonicity and \(G_c(0+)=0\).
+\end{proof}
+
+For \(c\leq1\) the limit is uniform. For \(c>1\) its density is
+\(c/h(c)\) up to \(y=1/c\) and \(c^2y/h(c)\) above that point. The
+density is continuous at the join. The family tends to \(G(y)=y^2\)
+on the unit interval as \(c\to\infty\).
+
+The shape also identifies the age of the gas in a snapshot. Truncating
+the numerator of \eqref{eq:station} at \(uL\) gives the joint CDF of
+the stationary age divided by \(L\) and the wall fraction. For \(u\geq0\)
+and \(0<y<1\) it tends to \(\min(u,h(cy))/h(c)\). Thus the limiting
+age \(U\) is uniform on \([0,h(c)]\) and the limiting wall fraction is
+\(h^{-1}(U)/c\). For \(U>1\) the leader in units of \(L\) advances as
+\(\sqrt{2U-1}\). Its decreasing speed gives the larger occupation
+density near a distant wall.
+
+\newpage
+\section{The critical flight time and the Brownian limit}
+\paragraph{At the crossover.}
+The age where the mean number of straight-through particles equals one
+gives a finer first-hit law. Let \(a=L+\xi+o(1)\) with a fixed real
+offset \(\xi\). For \(y\geq0\),
+\begin{equation}
+ \PP\{L(T_N-a)>y\}\longrightarrow
+       \exp\!\left[-e^{-\xi} I_0(\sqrt{2y})\right].         \label{eq:critical}
+\end{equation}
+At \(y=0\) this gives an atom of mass \(1-\exp(-e^{-\xi})\) at zero
+delay. At positive \(y\) it describes trajectories that missed the
+uninterrupted flight. For the proof, integrate \eqref{eq:hit} from
+\(a\) to \(a+y/L\) and substitute \(t=a+z/L\). Uniformly on bounded
+\(z\)-intervals the Bessel argument tends to \(\sqrt{2z}\). The
+positive-start CDF divided by \(e^{-a}\) tends to
+\[
+ 1+\int_0^y I_1(\sqrt{2z})/\sqrt{2z}\,\dd z=I_0(\sqrt{2y}).
+\]
+The negative-start integral divided by \(e^{-a}\) is \(O_y(1/L)\).
+Since \(Ne^{-a}/2\to e^{-\xi}\), taking the \(N\)th power of the
+single-particle survival gives \eqref{eq:critical}. At \(\xi=0\) the
+limiting probability of an exactly ballistic cycle is \(1-e^{-1}\).
+The competition between group size and ballistic arrival also appears
+in discrete first-passage transport \cite{karamched}. Here the
+positive-delay part is continuous and has the stated Bessel form.
+
+\paragraph{Two orders of limits.}
+At fixed \(N>2\), increasing the wall distance \(a\) makes one
+persistence length small relative to the wall distance. From
+\eqref{eq:phi}, \(\phi_\pm(da,s/a^2)\to e^{-d\sqrt{2s}}\) for \(d>0\).
+Consequently \(F_\pm(da,a^2t)\to
+\operatorname{erfc}(d/\sqrt{2t})\), the Brownian hitting CDF for
+variance \(t\). For \(a\geq1\) the tail bound in Theorem~\ref{th:cross}
+dominates the rescaled stationary integrand by
+\(\min(1,(C'/\sqrt t)^N)\), enlarging \(C'\) for small \(t\).
+Thus at fixed \(N\) the stationary CDF converges to the finite-\(N\)
+Brownian resetting gas. For \(0<y<1\), its numerator in units of \(a^2\)
+is
+\begin{equation}
+ \int_0^\infty\!\left[
+ \frac{\operatorname{erf}(y/\sqrt{2t})+
+       \operatorname{erf}((2-y)/\sqrt{2t})}{2}\right]^N\dd t ,
+                                                               \label{eq:brown}
+\end{equation}
+and the denominator is obtained by setting \(y=1\).
+Biroli, Majumdar and Schehr found the limiting Brownian leader density
+\(2y\) on \((0,1)\) \cite{gas}. Together with Theorem~\ref{th:fixed}
+this yields the two iterated stationary limits
+\begin{equation}
+ \lim_{a\to\infty}\lim_{N\to\infty}P_{N,a}(ya)=y,\qquad
+ \lim_{N\to\infty}\lim_{a\to\infty}P_{N,a}(ya)=y^2 .
+                                                               \label{eq:limits}
+\end{equation}
+For example, at \(y=1/2\) and finite wall ratio \(c=2\) the
+crossover CDF is \(h(1)/h(2)=2/5\). Hence the limiting probability
+of the wall-side half is \(3/5\), intermediate between \(1/2\) and
+\(3/4\). This concerns the time spent there across many reset cycles.
+
+\newpage
+\section{Direct measurement of occupation in complete cycles}
+\begin{center}
+\includegraphics[width=0.99\linewidth]{figures/stationary_leader.pdf}
+\end{center}
+\noindent{\small\textbf{Figure 1.} (a) Finite-\(N\) quadratures of
+\eqref{eq:station} at fixed wall distance with the uniform limit.
+Circles show \(100{,}000\) simulated cycles at \(N=8\). Bars are
+\(1.96\) regenerative standard errors, often smaller than the markers.
+(b) The limiting family \eqref{eq:cross}. Circles here are finite-\(N\)
+quadrature at \(N=10^{12}\), \(c=2\). The dashed quadratic CDF is
+the Brownian large-population result.}
+\par\medskip
+The simulation samples the actual velocities and switch times. Until the
+next flip or wall hit, the maxima of the right-moving and left-moving
+groups are \(u+h\) and \(w-h\), where \(0\leq h<\Delta\) is elapsed
+segment time. An empty group starts at \(-\infty\). The exact occupation
+below a cut \(x\) on that segment is
+\(\big[\min(\Delta,x-u)-\max(0,w-x)\big]_+\).
+Summing over segments gives a reward \(R_i(x)\) for cycle \(i\).
+The measured CDF is \(\sum_iR_i/\sum_iT_i\). Its standard error is
+the sample standard deviation of \(R_i-\widehat P T_i\), divided by
+\(\sqrt{n_{\rm cyc}}\,\overline T\). The simulated populations have
+finite second cycle moments.
+
+At \(a=2,N=8\), the exact probability that \(M>a/2\) is \(0.5143643\).
+The simulation gives \(0.5143163\) with standard error \(0.0006589\).
+The same finite gas puts probability \(0.0148548\) on \(M\leq0\).
+An additional \(60{,}000\) cycles at \(a=3,N=12\) test a longer wall
+distance. The supplied code also checks the single-particle transforms,
+the fixed-wall correction, the critical time law and the Brownian
+finite-\(N\) quadrature independently of the plotted samples.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{gas} M. Biroli, S. N. Majumdar and G. Schehr, First-passage
+resetting gas, \href{https://doi.org/10.1209/0295-5075/ae3f4f}
+{EPL \textbf{153}, 31002 (2026)}.
+\bibitem{search} A. Biswas, S. N. Majumdar and A. Pal, Target search
+optimization by threshold resetting, \href{https://doi.org/10.1103/752c-wqly}
+{Phys. Rev. Lett. \textbf{135}, 227101 (2025)}.
+\bibitem{ballistic} R. Das, S. N. Majumdar and A. Pal, Freezing transition
+and shock-like transients in ballistic random walks under threshold
+resetting, \href{https://arxiv.org/abs/2611.16733}{arXiv:2611.16733 (2026)}.
+\bibitem{leydolt} H. J. Leydolt, First-passage times and solutions of the
+telegrapher equation with boundaries, \href{https://doi.org/10.1103/PhysRevE.47.3988}
+{Phys. Rev. E \textbf{47}, 3988 (1993)}.
+\bibitem{lawley} S. D. Lawley, Extreme first passage times of piecewise
+deterministic Markov processes, \href{https://arxiv.org/abs/1912.03438}
+{Nonlinearity \textbf{34}, 2750 (2021)}.
+\bibitem{karamched} B. R. Karamched, Entropic collapse and extreme first-passage
+times in discrete ballistic transport, \href{https://doi.org/10.1088/1367-2630/ae949c}
+{New J. Phys. (2026)}.
+\end{thebibliography}}
+\end{document}
