@@ -32,6 +32,16 @@ For an existing Python environment with the dependencies installed, the callable
 
 This working manuscript and its code were developed with OpenAI Codex. Prior work on the Brownian resetting gas, one-particle telegraph boundaries, fastest arrivals and purely ballistic walks is credited in the paper. The scope here is the stationary rightmost position under endogenous, instantaneous collective resetting.
 
+## Citation and automated verification
+
+[![Reproduce paper](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/actions/workflows/reproduce.yml?query=branch%3Amain)
+
+**Manuscript.** *The rightmost particle in a first-passage resetting telegraph gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/blob/v0.1/output/pdf/stationary_leader.pdf)
+
+**Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
+
+On pushes to `main` and on pull requests, Actions runs the numerical checks, regenerates the vector figure, and compiles the paper from source. It compares the extracted text and every page rendered at 96 dpi with the committed PDF. A successful run provides the rebuilt manuscript, its SHA-256 checksum and the build environment for 30 days. The versioned PDF above remains available independently of these runs.
+
 ## License
 
 The manuscript, its LaTeX source, the original figures, and the documentation are licensed under CC BY 4.0, with attribution to R1kieL. The Python verification and figure-generation code is licensed under the MIT License. [Full license terms](LICENSE)
