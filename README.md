@@ -36,7 +36,7 @@ This working manuscript and its code were developed with OpenAI Codex. Prior wor
 
 [![Reproduce paper](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-**Manuscript.** *The rightmost particle in a first-passage resetting telegraph gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/blob/v0.1/output/pdf/stationary_leader.pdf)
+**Manuscript.** *The rightmost particle in a first-passage resetting telegraph gas* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/first-passage-resetting-telegraph-gas/blob/v0.1/output/pdf/stationary_leader.pdf) · [Manuscript BibTeX](CITATION.bib)
 
 **Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. [Machine-readable citation](CITATION.cff)
 
